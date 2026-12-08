@@ -7,9 +7,20 @@ body {
     display: flex;
     justify-content: space-between;
     padding: 0 2em;
+    border-bottom: solid 1px silver;
 }
 
+#bandeau ul {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
 
+#bandeau li {
+    margin: 1em;
+    padding: 0;
+    list-style: none;
+}
 
 /* Générée par IA pour que le logo fait-main s'affiche correctement */
 .ascii-art {
