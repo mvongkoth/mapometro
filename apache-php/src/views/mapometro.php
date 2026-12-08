@@ -24,6 +24,15 @@
             <li>Setting</li>
         </ul>
     </div>
+    <div id="main">
+        <div id="map"></div>
+        <div id="sidebar">
+            <div id="inventaire">
+                <h2>Inventaire</h2>
+            </div>
+            
+        </div>
+    </div>
 </body>
 </html>
 

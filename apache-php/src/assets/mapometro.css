@@ -1,5 +1,9 @@
 body {
+    height: 100vh;
     margin: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: max-content auto;
 }
 
 
@@ -20,6 +24,18 @@ body {
     margin: 1em;
     padding: 0;
     list-style: none;
+}
+
+#main {
+    display: grid;
+    height: auto;
+    grid-template-columns: 3fr 1fr;
+    grid-template-rows: auto ;
+}
+
+#map {
+    height: 100%;
+    background-color: aqua;
 }
 
 /* Générée par IA pour que le logo fait-main s'affiche correctement */
