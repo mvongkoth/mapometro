@@ -1,0 +1,23 @@
+body {
+    margin: 0;
+}
+
+
+#bandeau {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 2em;
+}
+
+
+
+/* Générée par IA pour que le logo fait-main s'affiche correctement */
+.ascii-art {
+    /* Forces all characters to be the same width */
+    font-family: monospace; 
+    /* Ensures that line breaks (\n) and spaces are respected exactly as typed */
+    white-space: pre; 
+    /* Optional: Makes it look cleaner by setting a fixed size/padding */
+    font-size: 8px;
+    line-height: 1.1; /* Adjust this to control vertical spacing between lines */
+}

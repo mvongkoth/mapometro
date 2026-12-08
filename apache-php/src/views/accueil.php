@@ -7,5 +7,6 @@
 </head>
 <body>
     <p>Hello World</p>
+    <a href="mapometro">Mapometro</a>
 </body>
 </html>

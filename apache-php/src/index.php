@@ -8,6 +8,10 @@ Flight::route('/', function() {
     Flight::render('accueil');
 });
 
+Flight::route('/mapometro', function() {
+    Flight::render('mapometro');
+});
+
 Flight::route('/test-db', function () {
     $host = 'db';
     $port = 5432;
