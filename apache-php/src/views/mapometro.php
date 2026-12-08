@@ -21,7 +21,7 @@
         <ul>
             <li>Home</li>
             <li>Rules</li>
-            <li>Setting</li>
+            <li>Setting</li> <!-- affiche une popup avec un bouton pour activer le mode triche -->
         </ul>
     </div>
     <div id="main">
@@ -30,7 +30,7 @@
             <div id="inventaire">
                 <h2>Inventaire</h2>
             </div>
-            
+
         </div>
     </div>
 </body>
