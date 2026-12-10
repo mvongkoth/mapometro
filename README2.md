@@ -24,7 +24,7 @@ L’environnement est composé de 5 services (définis dans `docker-compose.yml`
 
 ### Postgres+PostGIS
 
-- user: `postgres`, pass: `postgres`, base: `mydb`, port: `5432`
+- user: `postgres`, pass: `postgres`, base: `mapometro`, port: `5432`
 - exécute `./db/init.sql` au premier démarrage (contruit une table points, avec 3 points)
 
 ### pgadmin

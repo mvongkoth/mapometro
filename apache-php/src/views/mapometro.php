@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MapoMétro</title>
     <link rel="stylesheet" href="assets/mapometro.css">
+    <link rel="stylesheet" href="https://unpkg.com/ol/ol.css">
+    <script src="https://unpkg.com/ol/dist/ol.js"></script>
 </head>
 <body>
     <div id="bandeau">
@@ -33,6 +35,7 @@
 
         </div>
     </div>
+    <script src="./assets/mapometro.js"></script>
 </body>
 </html>
 
