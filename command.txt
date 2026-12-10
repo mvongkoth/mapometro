@@ -1,0 +1,13 @@
+ __     __                  __     __    _______
+|   \_/   |____        ____|   \_/   |__|__   __|_
+|  |\_/|  |__  \ _____/ ___ \ |\_/|  |  __\| | |\ \____
+|  |   |  |__|  |  __ \/   \ ||   |  | |_  | | |/_/  __ \
+|  |   |  |__   | |__| |___/ ||   |  |  /__| | |\\  |__| |
+|__|   |__|  |__|  ___/_____/_|   |__|____/|_|_| \\_____/
+                | |
+                |_
+				
+
+### GDAL				
+ogr2ogr -f "PostgreSQL" PG:"host=db dbname=mapometro user=postgres password=postgres" ligne_de_metro.shp -nln ligne-metro -nlt PROMOTE_TO_MULTI -lco OVERWRITE=YES
+ogr2ogr -f "PostgreSQL" PG:"host=db dbname=mapometro user=postgres password=postgres" stations.shp -nln station-metro -nlt PROMOTE_TO_MULTI -lco OVERWRITE=YES
