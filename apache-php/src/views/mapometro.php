@@ -35,6 +35,9 @@
 
         </div>
     </div>
+    <div id="popup">
+        
+    </div>
     <script src="./assets/mapometro.js"></script>
 </body>
 </html>

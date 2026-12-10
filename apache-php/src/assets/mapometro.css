@@ -41,6 +41,20 @@ body {
     border-left: solid 1px silver;
 }
 
+#popup {
+    position: fixed;
+    /* visibility: hidden; */
+    background-color: aliceblue;
+    border: solid 3px black;
+    
+    width: 45px;
+    height: 20px;
+}
+
+#popup h1{
+    font-size: 8pt;
+}
+
 /* Générée par IA pour que le logo fait-main s'affiche correctement */
 .ascii-art {
     /* Forces all characters to be the same width */
@@ -51,3 +65,5 @@ body {
     font-size: 8px;
     line-height: 1.1; /* Adjust this to control vertical spacing between lines */
 }
+
+
