@@ -72,7 +72,7 @@ el.innerText = "Hello World"
 // création de l’overlay
 let popup = new ol.Overlay({
     element: el,
-    // positioning: 'bottom-center',
+    positioning: 'center',
     offset: [0, -30],
 });
 map.addOverlay(popup);
@@ -98,9 +98,12 @@ map.on('click', (evt) => {
         
 
         if (features && features.length > 0) {
-            coord = features[0].getGeometry().getCoordinates()[0]
-            console.log(coord)
+            let feature = features[0]
+            let name = feature.values_["libelle st"]
+            coord = feature.getGeometry().getCoordinates()[0]
+            console.log(feature)
             popup.setPosition(coord)
+            el.innerText = name
             popup.setVisible(true)
 
             selectedStation.getSource().addFeatures(features)
