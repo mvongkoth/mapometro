@@ -42,12 +42,12 @@ body {
 }
 
 #popup {
-    position: fixed;
+    /* position: fixed; */
     /* visibility: hidden; */
     background-color: aliceblue;
     border: solid 3px black;
-    
-    width: min-content;
+    padding: 10px;
+    width: max-content;
     height: min-content;
 }
 
