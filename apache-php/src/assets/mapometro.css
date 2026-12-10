@@ -37,6 +37,10 @@ body {
     height: 100%;
 }
 
+#sidebar {
+    border-left: solid 1px silver;
+}
+
 /* Générée par IA pour que le logo fait-main s'affiche correctement */
 .ascii-art {
     /* Forces all characters to be the same width */

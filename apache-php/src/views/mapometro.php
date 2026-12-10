@@ -21,7 +21,7 @@
                 |_|
         </div>
         <ul>
-            <li>Home</li>
+            <li><a href="/">Home</a></li>
             <li>Rules</li>
             <li>Setting</li> <!-- affiche une popup avec un bouton pour activer le mode triche -->
         </ul>

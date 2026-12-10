@@ -1,2 +1,2 @@
 # mapometro
-Un escape cartographique sur le métro parisien
+Un escape game cartographique sur le métro parisien
