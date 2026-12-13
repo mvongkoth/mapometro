@@ -72,8 +72,8 @@ el.innerText = "Hello World"
 // création de l’overlay
 let popup = new ol.Overlay({
     element: el,
-    positioning: 'center-top',
-    offset: [0, 30],
+    positioning: 'center',
+    offset: [-50, -50],
 });
 map.addOverlay(popup);
 
