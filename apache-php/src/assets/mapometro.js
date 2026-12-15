@@ -67,6 +67,17 @@ let selectedStation = new ol.layer.Vector({
 map.addLayer(selectedStation)
 
 
+let el = document.getElementById('popup')
+el.innerText = "Hello World"
+// création de l’overlay
+let popup = new ol.Overlay({
+    element: el,
+    positioning: 'center',
+    offset: [-50, -50],
+});
+map.addOverlay(popup);
+
+
 
 map.on('click', (evt) => {
     let viewResolution = map.getView().getResolution();
@@ -80,10 +91,34 @@ map.on('click', (evt) => {
     .then(result => result.json())
     .then(json => {
         selectedStation.getSource().clear()
-        console.log(json)
+        popup.setVisible(false)
+        // console.log(json)
         let features = new ol.format.GeoJSON().readFeatures(json)
-        selectedStation.getSource().addFeatures(features)
+        
+        
+
+        if (features && features.length > 0) {
+            let feature = features[0]
+            let name = feature.values_["libelle st"]
+            coord = feature.getGeometry().getCoordinates()[0]
+            console.log(feature)
+            popup.setPosition(coord)
+            el.innerText = name
+            popup.setVisible(true)
+
+            selectedStation.getSource().addFeatures(features)
+        }
+        else {
+            coord = evt.coordinate
+            console.log(coord)
+            popup.setPosition()
+            popup.setVisible(false)
+        }
+    
     })
     .then(console.log, console.error);
 
 });
+
+
+
