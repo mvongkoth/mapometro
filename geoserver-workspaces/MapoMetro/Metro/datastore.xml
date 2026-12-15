@@ -1,0 +1,44 @@
+<dataStore>
+  <id>DataStoreInfoImpl--332ff53a:1a25f5034cc:-8000</id>
+  <name>Metro</name>
+  <type>PostGIS</type>
+  <enabled>true</enabled>
+  <workspace>
+    <id>WorkspaceInfoImpl--6a862c08:1a25f0f4585:-8000</id>
+  </workspace>
+  <connectionParameters class="linked-hash-map">
+    <entry key="dbtype">postgis</entry>
+    <entry key="host">db</entry>
+    <entry key="port">5432</entry>
+    <entry key="database">mapometro</entry>
+    <entry key="schema">public</entry>
+    <entry key="user">postgres</entry>
+    <entry key="passwd">crypt2:aCvoDVu1eFB08zbsIq2KLZlC5sgcdr4ujki0odrXHvM=</entry>
+    <entry key="namespace">mapometro</entry>
+    <entry key="Expose primary keys">false</entry>
+    <entry key="max connections">10</entry>
+    <entry key="min connections">1</entry>
+    <entry key="fetch size">1000</entry>
+    <entry key="Batch insert size">1</entry>
+    <entry key="Connection timeout">20</entry>
+    <entry key="validate connections">true</entry>
+    <entry key="Test while idle">true</entry>
+    <entry key="Evictor run periodicity">300</entry>
+    <entry key="Max connection idle time">300</entry>
+    <entry key="Evictor tests per run">3</entry>
+    <entry key="Loose bbox">true</entry>
+    <entry key="Estimated extends">true</entry>
+    <entry key="SSL mode">DISABLE</entry>
+    <entry key="preparedStatements">false</entry>
+    <entry key="Max open prepared statements">50</entry>
+    <entry key="encode functions">true</entry>
+    <entry key="Support on the fly geometry simplification">true</entry>
+    <entry key="Method used to simplify geometries">FAST</entry>
+    <entry key="create database">true</entry>
+    <entry key="reWriteBatchedInserts">false</entry>
+  </connectionParameters>
+  <__default>false</__default>
+  <dateCreated>2026-12-10 09:37:01.642 UTC</dateCreated>
+  <dateModified>2026-12-10 09:37:13.809 UTC</dateModified>
+  <disableOnConnFailure>false</disableOnConnFailure>
+</dataStore>

@@ -1,0 +1,16 @@
+<layer>
+  <name>station_metro</name>
+  <id>LayerInfoImpl-22621a1f:1a25f61c358:-7ffd</id>
+  <type>VECTOR</type>
+  <defaultStyle>
+    <id>StyleInfoImpl-34db8c23:1a23c13dcb6:-8000</id>
+  </defaultStyle>
+  <resource class="featureType">
+    <id>FeatureTypeInfoImpl-22621a1f:1a25f61c358:-7ffe</id>
+  </resource>
+  <attribution>
+    <logoWidth>0</logoWidth>
+    <logoHeight>0</logoHeight>
+  </attribution>
+  <dateCreated>2026-12-10 10:00:28.174 UTC</dateCreated>
+</layer>
