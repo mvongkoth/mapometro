@@ -86,7 +86,7 @@ Pour récupérer en local les données de la BDD et de GeoServer, exécutez les 
 docker compose cp geoserver:/opt/geoserver/data_dir/workspaces/. ./geoserver-workspaces/
 
 # Export SQL de la base (dump)
-docker compose exec -t db pg_dump --inserts -U postgres -d mydb > "./db/backup.sql"
+docker compose exec -t db pg_dump --inserts -U postgres -d mapometro > "./db/backup.sql"
 ```
 
 - un dossier `./geoserver-workspaces` est créé pour les données des workspaces GeoServer
