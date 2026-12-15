@@ -1,0 +1,11 @@
+ID;Nom;Station;Ligne;Etat;Image
+1;Coffre;Châtelet;1;False;coffre_pix.png
+2;Objet-code;Châtelet;1;False;objet_code_pix.png
+3;Loupe;Abbesses;12;False;loupe_pix.png
+4;Chiffre_1;Corvisart;6;False;1_pix.png
+5;Chiffre_2;Saint-Jacques;6;False;9_pix.png
+6;Chiffre_3;Montparnasse Bienvenue;6;False;4_pix.png
+7;Chiffre_4;Passy;6;False;4_pix.png
+8;Lilas;Châtelet;1;False;lilas_pix.png
+9;Lettre;Porte des Lilas;0;False;lettre_pix.png
+10;Boite_lettres;Saint-Mandé;1;False;boite_lettre_pix.png

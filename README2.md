@@ -36,7 +36,7 @@ L’environnement est composé de 5 services (définis dans `docker-compose.yml`
 ### GeoServer
 
 - user: `admin`, pass: `geoserver`
-- http://localhost:8080/geoserver
+- http://localhost:8080 /geoserver
 
 ### GDAL
 

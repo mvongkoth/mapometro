@@ -8,6 +8,11 @@
                 |_
 				
 
-### GDAL				
+### GDAL
+# Dans un terminal dans le dossier du conteneur:
+docker compose run --rm -it gdal sh
+			
 ogr2ogr -f "PostgreSQL" PG:"host=db dbname=mapometro user=postgres password=postgres" ligne_de_metro.shp -nln ligne-metro -nlt PROMOTE_TO_MULTI -lco OVERWRITE=YES
 ogr2ogr -f "PostgreSQL" PG:"host=db dbname=mapometro user=postgres password=postgres" stations.shp -nln station-metro -nlt PROMOTE_TO_MULTI -lco OVERWRITE=YES
+
+exit
