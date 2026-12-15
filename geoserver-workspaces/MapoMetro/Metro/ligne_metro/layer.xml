@@ -3,7 +3,7 @@
   <id>LayerInfoImpl-22621a1f:1a25f61c358:-7fff</id>
   <type>VECTOR</type>
   <defaultStyle>
-    <id>StyleInfoImpl-34db8c23:1a23c13dcb6:-7fff</id>
+    <id>StyleInfoImpl-59590108:1a279684d5d:-7fff</id>
   </defaultStyle>
   <resource class="featureType">
     <id>FeatureTypeInfoImpl-22621a1f:1a25f61c358:-8000</id>
@@ -13,4 +13,5 @@
     <logoHeight>0</logoHeight>
   </attribution>
   <dateCreated>2026-12-10 09:56:15.633 UTC</dateCreated>
+  <dateModified>2026-12-15 11:36:52.119 UTC</dateModified>
 </layer>

@@ -1,0 +1,17 @@
+<csw>
+  <id>CSWInfoImpl-1c4c8b85:1a2797ac828:-7ff4</id>
+  <workspace>
+    <id>WorkspaceInfoImpl--6a862c08:1a25f0f4585:-8000</id>
+  </workspace>
+  <enabled>true</enabled>
+  <name>CSW</name>
+  <versions>
+    <org.geotools.util.Version>
+      <version>2.0.2</version>
+    </org.geotools.util.Version>
+  </versions>
+  <citeCompliant>false</citeCompliant>
+  <schemaBaseURL>http://schemas.opengis.net</schemaBaseURL>
+  <verbose>false</verbose>
+  <canonicalSchemaLocation>false</canonicalSchemaLocation>
+</csw>
