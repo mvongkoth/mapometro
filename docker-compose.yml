@@ -17,7 +17,7 @@ services:
       POSTGRES_DB: mapometro
     volumes:
       - pg_data:/var/lib/postgresql/data
-      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./db/backup.sql:/docker-entrypoint-initdb.d/backup.sql
 
   pgadmin:
     image: dpage/pgadmin4
@@ -40,6 +40,8 @@ services:
       - "8080:8080"
     volumes:
       - geoserver_data:/opt/geoserver/data_dir
+
+    
 
   gdal:
     image: ghcr.io/osgeo/gdal:alpine-small-latest
