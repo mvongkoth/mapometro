@@ -17,7 +17,7 @@ services:
       POSTGRES_DB: mapometro
     volumes:
       - pg_data:/var/lib/postgresql/data
-      - ./db/backup.sql:/docker-entrypoint-initdb.d/backup.sql
+      - ./db/backup.sql:/docker-entrypoint-initdb.d/init.sql
 
   pgadmin:
     image: dpage/pgadmin4

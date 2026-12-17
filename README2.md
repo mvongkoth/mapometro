@@ -12,7 +12,7 @@ L’environnement est composé de 5 services (définis dans `docker-compose.yml`
 | **PostgreSQL+PostGIS** | db          | Base de données spatiale                | `5432`                      | `pg_data:/var/lib/postgresql/data`       |
 | **pgAdmin**            | pgadmin     | Interface web pour gérer Postgres       | `5050:80`                   | `pgadmin_data:/var/lib/pgadmin`          |
 | **GeoServer**          | geoserver   | Serveur cartographique (WMS, WFS, WCS)  | `8080:8080`                 | `geoserver_data:/opt/geoserver/data_dir` |
-| **GDAL**               | gdal        | Librairie de conversion de données géo  |                             | `./data:/data`
+| **GDAL**               | gdal        | Librairie de conversion de données géo  |                             | `./data:/data`                           |
 
 ## Détails des services
 
