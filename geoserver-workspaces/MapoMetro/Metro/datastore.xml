@@ -13,7 +13,7 @@
     <entry key="database">mapometro</entry>
     <entry key="schema">public</entry>
     <entry key="user">postgres</entry>
-    <entry key="passwd">crypt2:IYh185IvJydCuR2isNWzefAWTPV5Kaa0f5dJ17/Lagw=</entry>
+    <entry key="passwd">crypt2:postgres/Lagw=</entry>
     <entry key="namespace">mapometro</entry>
     <entry key="Expose primary keys">false</entry>
     <entry key="max connections">10</entry>
