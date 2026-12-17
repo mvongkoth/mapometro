@@ -3,8 +3,13 @@
   <id>LayerInfoImpl-22621a1f:1a25f61c358:-7ffd</id>
   <type>VECTOR</type>
   <defaultStyle>
-    <id>StyleInfoImpl-59590108:1a279684d5d:-8000</id>
+    <id>StyleInfoImpl--58a26d7f:1a28539d9d5:-7fdb</id>
   </defaultStyle>
+  <styles class="linked-hash-set">
+    <style>
+      <id>StyleInfoImpl--58a26d7f:1a28539d9d5:-7fdb</id>
+    </style>
+  </styles>
   <resource class="featureType">
     <id>FeatureTypeInfoImpl-22621a1f:1a25f61c358:-7ffe</id>
   </resource>
@@ -13,5 +18,5 @@
     <logoHeight>0</logoHeight>
   </attribution>
   <dateCreated>2026-12-10 10:00:28.174 UTC</dateCreated>
-  <dateModified>2026-12-15 11:38:25.469 UTC</dateModified>
+  <dateModified>2026-12-17 18:22:33.342 UTC</dateModified>
 </layer>
