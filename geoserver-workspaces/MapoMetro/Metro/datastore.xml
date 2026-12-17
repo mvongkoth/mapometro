@@ -31,7 +31,7 @@
     <entry key="SSL mode">DISABLE</entry>
     <entry key="preparedStatements">false</entry>
     <entry key="Max open prepared statements">50</entry>
-    <entry key="encode functions">true</entry>
+    <entry key="encode functions">false</entry>
     <entry key="Support on the fly geometry simplification">true</entry>
     <entry key="Method used to simplify geometries">FAST</entry>
     <entry key="create database">true</entry>
@@ -39,6 +39,6 @@
   </connectionParameters>
   <__default>false</__default>
   <dateCreated>2026-12-10 09:37:01.642 UTC</dateCreated>
-  <dateModified>2026-12-17 18:27:17.401 UTC</dateModified>
+  <dateModified>2026-12-17 18:40:58.733 UTC</dateModified>
   <disableOnConnFailure>false</disableOnConnFailure>
 </dataStore>
