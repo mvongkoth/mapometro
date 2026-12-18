@@ -7,7 +7,10 @@
   </defaultStyle>
   <styles class="linked-hash-set">
     <style>
-      <id>StyleInfoImpl--58a26d7f:1a28539d9d5:-7fff</id>
+      <id>StyleInfoImpl--58a26d7f:1a28539d9d5:-7fd8</id>
+    </style>
+    <style>
+      <id>StyleInfoImpl--7fb995e9:1a28579da47:-7ff5</id>
     </style>
   </styles>
   <resource class="featureType">
@@ -18,5 +21,5 @@
     <logoHeight>0</logoHeight>
   </attribution>
   <dateCreated>2026-12-10 09:56:15.633 UTC</dateCreated>
-  <dateModified>2026-12-17 18:20:45.161 UTC</dateModified>
+  <dateModified>2026-12-18 09:58:17.210 UTC</dateModified>
 </layer>
