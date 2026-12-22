@@ -120,5 +120,60 @@ map.on('click', (evt) => {
 
 });
 
+let hooverStation = new ol.layer.Vector({
+    source: new ol.source.Vector(),
+    style: new ol.style.Style({
+        image: new ol.style.Circle({
+            radius: 7,
+            fill: new ol.style.Fill({
+                color: 'rgba(0, 255, 55, 0.8)' 
+            }),
+            stroke: new ol.style.Stroke({
+                color: '#00ff55',
+                width: 1.5
+            })
+        })
+    })
+})
 
+map.addLayer(selectedStation)
 
+map.on('pointermove', evt => {
+    let viewResolution = map.getView().getResolution();
+    let url = hooverStation.getFeatureInfoUrl(
+        evt.coordinate, // la coordonnée cliquée
+        viewResolution,
+        'EPSG:3857', // projection par défaut dans OpenLayers
+        {'INFO_FORMAT': 'application/json'} // format de retour souhaité
+    );
+    fetch(url)
+    .then(result => result.json())
+    .then(json => {
+        hooverStation.getSource().clear()
+        popup.setVisible(false)
+        // console.log(json)
+        let features = new ol.format.GeoJSON().readFeatures(json)
+        
+        
+
+        if (features && features.length > 0) {
+            let feature = features[0]
+            let name = feature.values_["libelle st"]
+            coord = feature.getGeometry().getCoordinates()[0]
+            console.log(feature)
+            popup.setPosition(coord)
+            el.innerText = name
+            popup.setVisible(true)
+
+            hooverStation.getSource().addFeatures(features)
+        }
+        else {
+            coord = evt.coordinate
+            console.log(coord)
+            popup.setPosition()
+            popup.setVisible(false)
+        }
+    
+    })
+    .then(console.log, console.error);
+});
