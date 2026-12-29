@@ -12,6 +12,14 @@ Flight::route('/mapometro', function() {
     Flight::render('mapometro');
 });
 
+Flight::route('/regles', function() {
+    Flight::render('regles');
+});
+
+Flight::route('/fame', function() {
+    Flight::render('fame');
+});
+
 Flight::route('/test-db', function () {
     $host = 'db';
     $port = 5432;
