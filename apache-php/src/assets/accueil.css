@@ -1,0 +1,66 @@
+body {
+    background-color: #4bc0ad;
+    height: 100vh;
+    margin: 0;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url("../assets/fond_accueil.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.2;
+    z-index: -1;
+}
+
+#bandeau {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: space-between;
+        padding: 0 2em;
+        background-color:#004fa3;
+        color: white;
+        padding: 0px;
+        text-align: center;}
+#bandeau p1 {
+    margin : 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+#bandeau p2 {
+    margin : 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+#bandeau ul {
+    margin : 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+#bandeau li {
+    margin: 1em;
+    padding: 0;
+    list-style: none;}
+
+/* Générée par IA pour que le logo fait-main s'affiche correctement */
+.ascii-art {
+    font-family: monospace !important;
+    white-space: pre;
+    text-align: left;
+    width: max-content;
+    max-width: 100%;
+    margin: 60px auto;
+    font-size: clamp(14px, 2vw, 30px);
+    line-height: 1.2;
+    letter-spacing: 0;
+    font-weight: 900;
+    overflow-x: auto;
+    color: #004fa3;
+}

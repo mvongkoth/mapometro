@@ -13,7 +13,7 @@
     <entry key="database">mapometro</entry>
     <entry key="schema">public</entry>
     <entry key="user">postgres</entry>
-    <entry key="passwd">postgres</entry>
+    <entry key="passwd">crypt2:ghh3W1VflD8Zt2ACCCsSensQ9W01cqrwFNsEVDtSgEA=</entry>
     <entry key="namespace">mapometro</entry>
     <entry key="Expose primary keys">false</entry>
     <entry key="max connections">10</entry>
@@ -39,6 +39,6 @@
   </connectionParameters>
   <__default>false</__default>
   <dateCreated>2026-12-10 09:37:01.642 UTC</dateCreated>
-  <dateModified>2026-12-29 07:52:37.443 UTC</dateModified>
+  <dateModified>2026-12-29 13:31:58.211 UTC</dateModified>
   <disableOnConnFailure>false</disableOnConnFailure>
 </dataStore>
