@@ -145,6 +145,15 @@ map.on('movestart', function(evt) {
     console.log('Center coordinates:', centerCoordinates);
 });
 
+
+// objet
+let objectSource = new ol.source.Vector();
+
+let objectLayer = new ol.layer.Vector({
+    source: objectSource,
+    // style: objectStyle,
+});
+
 let objetJson = []
 let url = "/objets"
 fetch(url)
@@ -153,25 +162,7 @@ fetch(url)
     objetJson = json
 
     console.log(objetJson)
-    let objectSource = new ol.source.Vector();
-    let objectStyle = new ol.style.Style({
-        image: new ol.style.Icon({
-            // src: function(feature) {
-
-            //     return feature.get('picture');
-            // },
-            // src: function(feature) { return feature.get('picture_url'); },
-            src: "./assets/1_pix.png",
-            // Vous pouvez définir une taille par défaut ici, ou la rendre dynamique (voir C)
-            scale: 3, 
-            anchor: [0.5, 0.5] // Centre l'image au point (0.5 = 50% de la taille)
-        })
-    });
-
-    let objectLayer = new ol.layer.Vector({
-        source: objectSource,
-        // style: objectStyle,
-    });
+    
 
     console.log("Ajout des features...")
 
@@ -189,11 +180,9 @@ fetch(url)
                 
                 scale: 1,
                 anchor: [0.5, 0.5] // Centre l'image au point (0.5 = 50% de la taille)
-        })
-    }));
+            })
+        }));
 
-
-    
         objectSource.addFeature(feature)
     });
 
