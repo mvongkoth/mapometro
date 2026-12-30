@@ -144,3 +144,60 @@ map.on('movestart', function(evt) {
     const centerCoordinates = map.getView().getCenter();
     console.log('Center coordinates:', centerCoordinates);
 });
+
+let objetJson = []
+let url = "/objets"
+fetch(url)
+.then(result => result.json())
+.then(json => {
+    objetJson = json
+
+    console.log(objetJson)
+    let objectSource = new ol.source.Vector();
+    let objectStyle = new ol.style.Style({
+        image: new ol.style.Icon({
+            // src: function(feature) {
+
+            //     return feature.get('picture');
+            // },
+            // src: function(feature) { return feature.get('picture_url'); },
+            src: "./assets/1_pix.png",
+            // Vous pouvez définir une taille par défaut ici, ou la rendre dynamique (voir C)
+            scale: 3, 
+            anchor: [0.5, 0.5] // Centre l'image au point (0.5 = 50% de la taille)
+        })
+    });
+
+    let objectLayer = new ol.layer.Vector({
+        source: objectSource,
+        // style: objectStyle,
+    });
+
+    console.log("Ajout des features...")
+
+    objetJson.forEach(obj => {
+        // console.log(ol.proj.fromLonLat(obj.longitude, obj.latitude))
+        let feature = new ol.Feature(obj)
+        let picture_url = "./assets/"+obj.picture+".png"
+        feature.setGeometry(new ol.geom.Point(ol.proj.fromLonLat([obj.longitude, obj.latitude])))
+        console.log("./assets/"+obj.picture+".png")
+
+    
+        feature.setStyle( new ol.style.Style({
+            image: new ol.style.Icon({
+                src: picture_url,
+                
+                scale: 1,
+                anchor: [0.5, 0.5] // Centre l'image au point (0.5 = 50% de la taille)
+        })
+    }));
+
+
+    
+        objectSource.addFeature(feature)
+    });
+
+    map.addLayer(objectLayer)
+    console.log("ajout des feature terminée !")
+    })
+
