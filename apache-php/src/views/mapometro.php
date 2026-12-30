@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MapoMétro</title>
     <link rel="stylesheet" href="assets/mapometro.css">
+        <link rel="icon" type="image/png" href="./assets/RATP.svg.webp"> <!-- réutilisation dans un cadre scolaire, non lucratif et privé -->
     <link rel="stylesheet" href="assets/librairie/ol.css">
     <script src="assets/librairie/ol.js"></script>
 </head>
