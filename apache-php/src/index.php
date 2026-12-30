@@ -12,17 +12,27 @@ Flight::route('/mapometro', function() {
     Flight::render('mapometro');
 });
 
-Flight::route('/test-db', function () {
-    $host = 'db';
-    $port = 5432;
-    $dbname = 'mydb';
-    $user = 'postgres';
-    $pass = 'postgres';
+$host = 'db';
+$port = 5432;
+$dbname = 'mapometro';
+$user = 'postgres';
+$pass = 'postgres';
 
-    // Connexion BDD
-    $link = pg_connect("host=$host port=$port dbname=$dbname user=$user password=$pass");
+// Connexion BDD
+$link = pg_connect("host=$host port=$port dbname=$dbname user=$user password=$pass");
 
-    $sql = "SELECT * FROM points";
+// Connexion à la table des objets avec leur coordonnées
+Flight::route('/objets', function () use($link) {
+    $sql = 'SELECT o.id, o.nom, o.condition, o.indice, o.picture, s.latitude, s.longitude, s."libelle st", o.zoom_min
+            FROM objets AS o
+            JOIN station_metro AS s
+            ON o.id_station = s.ogc_fid;';
+    
+    // test de verification de la jointure
+    // $sql = 'SELECT o.*, s.latitude, s.longitude, s."libelle st"
+    //         FROM objets AS o
+    //         JOIN station_metro AS s
+    //         ON o.id_station = s.ogc_fid;';
     $query = pg_query($link, $sql);
     $results = pg_fetch_all($query);
     Flight::json($results);

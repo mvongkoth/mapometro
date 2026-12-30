@@ -1,5 +1,4 @@
-# mapometro
-Un escape game cartographique sur le métro parisien
+
 
 ## Solution
 README : PROJET WEB "MAPOMETRO"
@@ -106,6 +105,6 @@ Si la liste est vide, l'objet peut être récupérer.
 
 Les entiers désignent soit l'identifiant d'un autre objet, soit le code pour le débloquer.
 
-On distinera les codes des identifiants en réservant une plage de 0 à 9 999 pour les codes et on comptera les identifiants à partir de 10 000.
+On distinera les codes des identifiants en réservant une plage de 0 à 9 999 pour les codes et on comptera les identifiants à partir de 10 000. On peut ainsi utiliser tout les mots de passes à 4 chiffres.
 
-On peut ainsi utiliser tout les mots de passes à 4 chiffres.
+Pour obtenir leur coordonnées géographiques, on réalise une jointure avec la table station_metro en faisant correspondre les champs id_station et ogc_fid.
