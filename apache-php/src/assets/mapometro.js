@@ -178,7 +178,6 @@ map.on('pointermove', evt => {
     .then(console.log, console.error);
 });
 
-// Limitation de la vue sur Paris
 map.on('moveend', function(evt) {
     const currentZoom = map.getView().getZoom();
     console.log('Zoom level changed to:', currentZoom);
