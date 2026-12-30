@@ -30,7 +30,7 @@ ALTER SCHEMA ogr_system_tables OWNER TO postgres;
 -- Name: tiger; Type: SCHEMA; Schema: -; Owner: postgres
 --
 
-CREATE SCHEMA IF NOT EXISTS tiger;
+CREATE SCHEMA IF NOT EXISTS  tiger;
 
 
 ALTER SCHEMA tiger OWNER TO postgres;
@@ -186,7 +186,7 @@ ALTER SEQUENCE ogr_system_tables.metadata_id_seq OWNED BY ogr_system_tables.meta
 -- Name: ligne_metro; Type: TABLE; Schema: public; Owner: postgres
 --
 
-CREATE TABLE IF NOT EXISTS  public.ligne_metro (
+CREATE TABLE IF NOT EXISTS public.ligne_metro (
     ogc_fid integer NOT NULL,
     osm_id numeric(23,15),
     route character varying(254),
@@ -222,7 +222,7 @@ ALTER TABLE public.ligne_metro OWNER TO postgres;
 -- Name: ligne_metro_ogc_fid_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
-CREATE SEQUENCE IF NOT EXISTS public.ligne_metro_ogc_fid_seq
+CREATE SEQUENCE IF NOT EXISTS  public.ligne_metro_ogc_fid_seq
     AS integer
     START WITH 1
     INCREMENT BY 1
@@ -244,7 +244,7 @@ ALTER SEQUENCE public.ligne_metro_ogc_fid_seq OWNED BY public.ligne_metro.ogc_fi
 -- Name: objets; Type: TABLE; Schema: public; Owner: postgres
 --
 
-CREATE TABLE IF NOT EXISTS  public.objets (
+CREATE TABLE IF NOT EXISTS public.objets (
     id integer NOT NULL,
     nom character varying,
     condition integer[],
@@ -252,7 +252,11 @@ CREATE TABLE IF NOT EXISTS  public.objets (
     id_station integer,
     indice character varying,
     picture character varying,
-    zoom_min real
+    zoom_min real,
+    inventaire boolean,
+    carte boolean,
+    type character varying,
+    valide boolean
 );
 
 
@@ -275,7 +279,7 @@ ALTER TABLE public.points OWNER TO postgres;
 -- Name: points_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
-CREATE SEQUENCE public.points_id_seq
+CREATE SEQUENCE IF NOT EXISTS  public.points_id_seq
     AS integer
     START WITH 1
     INCREMENT BY 1
@@ -297,7 +301,7 @@ ALTER SEQUENCE public.points_id_seq OWNED BY public.points.id;
 -- Name: station_metro; Type: TABLE; Schema: public; Owner: postgres
 --
 
-CREATE TABLE IF NOT EXISTS public.station_metro (
+CREATE TABLE IF NOT EXISTS  public.station_metro (
     ogc_fid integer NOT NULL,
     wkb_geometry public.geometry(MultiPoint,2154),
     "id line" numeric(10,0),
@@ -318,7 +322,7 @@ ALTER TABLE public.station_metro OWNER TO postgres;
 -- Name: station_metro_ogc_fid_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
-CREATE SEQUENCE IF NOT EXISTS public.station_metro_ogc_fid_seq
+CREATE SEQUENCE IF NOT EXISTS  public.station_metro_ogc_fid_seq
     AS integer
     START WITH 1
     INCREMENT BY 1
@@ -440,16 +444,16 @@ INSERT INTO public.ligne_metro VALUES (38, 123564.000000000000000, 'subway', NUL
 -- Data for Name: objets; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-INSERT INTO public.objets VALUES (10004, '1', '{10007}', 'Denfert-Rochereau', 102, NULL, '1_pix', 15);
-INSERT INTO public.objets VALUES (10003, 'loupe', NULL, 'Abbesses', 327, 'Les sentinelles de la ligne 6, jusqu''à Charles de Gaulle.', 'loupe_pix', 15);
-INSERT INTO public.objets VALUES (10005, '9', '{10007}', 'Saint-Jacques', 146, NULL, '9_pix', 15);
-INSERT INTO public.objets VALUES (10006, '1', '{10007}', 'Glacière', 147, NULL, '1_pix', 15);
-INSERT INTO public.objets VALUES (10007, '4', '{10007}', 'Corvisard', 148, NULL, '4_pix', 15);
-INSERT INTO public.objets VALUES (10001, 'coffre', '{10002}', 'Chatelet', 15, NULL, 'coffre_pix', 15);
-INSERT INTO public.objets VALUES (10002, 'objet_code', '{1914}', 'Chatelet', 15, 'Il faudra creuser profond dans Paris.', 'objet_code_pix', 15);
-INSERT INTO public.objets VALUES (10008, 'lilas', '{10001}', 'Chatelet', 15, 'Des fleurs pour le 7ème art.', 'lilas_pix', 15);
-INSERT INTO public.objets VALUES (10009, 'lettre', NULL, 'Porte des Lilas', 317, 'La station de la cartographie.', 'lettre_pix', 15);
-INSERT INTO public.objets VALUES (10010, 'boite_aux_lettres', '{10009}', 'Saint-Mandé', 23, NULL, 'boite_lettre_pix', 15);
+INSERT INTO public.objets VALUES (10001, 'coffre', '{10002}', 'Chatelet', 15, NULL, 'coffre_pix', 15, false, true, 'coffre', false);
+INSERT INTO public.objets VALUES (10004, '1', '{10007}', 'Denfert-Rochereau', 102, NULL, '1_pix', 11.5, false, false, 'simple', false);
+INSERT INTO public.objets VALUES (10005, '9', '{10007}', 'Saint-Jacques', 146, NULL, '9_pix', 11.5, false, false, 'simple', false);
+INSERT INTO public.objets VALUES (10006, '1', '{10007}', 'Glacière', 147, NULL, '1_pix', 11.5, false, false, 'simple', false);
+INSERT INTO public.objets VALUES (10007, '4', '{10007}', 'Corvisard', 148, NULL, '4_pix', 15, false, false, 'simple', false);
+INSERT INTO public.objets VALUES (10002, 'objet_code', '{1914}', 'Chatelet', 15, 'Il faudra creuser profond dans Paris.', 'objet_code_pix', 15, false, true, 'code', false);
+INSERT INTO public.objets VALUES (10003, 'loupe', NULL, 'Abbesses', 327, 'Les sentinelles de la ligne 6, jusqu''à Charles de Gaulle.', 'loupe_pix', 15, false, true, 'recuperable', false);
+INSERT INTO public.objets VALUES (10008, 'lilas', '{10001}', 'Chatelet', 15, 'Des fleurs pour le 7ème art.', 'lilas_pix', 15, false, false, 'recuperable', false);
+INSERT INTO public.objets VALUES (10010, 'boite_aux_lettres', '{10009}', 'Saint-Mandé', 23, NULL, 'boite_lettre_pix', 15, false, false, 'final', false);
+INSERT INTO public.objets VALUES (10009, 'lettre', '{10008}', 'Porte des Lilas', 317, 'La station de la cartographie.', 'lettre_pix', 15, false, false, 'recuperable', false);
 
 
 --
@@ -1012,14 +1016,14 @@ ALTER TABLE ONLY public.station_metro
 -- Name: ligne_metro_wkb_geometry_geom_idx; Type: INDEX; Schema: public; Owner: postgres
 --
 
-CREATE INDEX IF NOT EXISTS ligne_metro_wkb_geometry_geom_idx ON public.ligne_metro USING gist (wkb_geometry);
+CREATE INDEX IF NOT EXISTS  ligne_metro_wkb_geometry_geom_idx ON public.ligne_metro USING gist (wkb_geometry);
 
 
 --
 -- Name: station_metro_wkb_geometry_geom_idx; Type: INDEX; Schema: public; Owner: postgres
 --
 
-CREATE INDEX IF NOT EXISTS station_metro_wkb_geometry_geom_idx ON public.station_metro USING gist (wkb_geometry);
+CREATE INDEX IF NOT EXISTS  station_metro_wkb_geometry_geom_idx ON public.station_metro USING gist (wkb_geometry);
 
 
 --
