@@ -1,3 +1,6 @@
+
+
+
 let ligneSource = new ol.source.TileWMS({
         url: 'http://localhost:8080/geoserver/wms',
         params: {
@@ -11,7 +14,7 @@ let stationSource = new ol.source.TileWMS({
         params: {
             LAYERS: 'MapoMetro:station_metro',
             crossOrigin: 'anonymous',
-            minZoom: 15,
+            minZoom: 11,
             // maxZoom: 12,
         },
     })
@@ -30,8 +33,8 @@ let stationmetro = new ol.layer.Tile({
 let map = new ol.Map({
     target: 'map',
     view: new ol.View({
-        center: ol.proj.fromLonLat([2.35, 48.85]),
-        zoom: 13,
+        center: [ 260308.79628553262, 6255267.973244598 ],
+        zoom: 20,
     }),
     layers: [
         new ol.layer.Tile({
@@ -118,64 +121,6 @@ map.on('click', (evt) => {
     })
     .then(console.log, console.error);
 
-});
-
-let hooverStation = new ol.layer.Vector({
-    source: new ol.source.Vector(),
-    style: new ol.style.Style({
-        image: new ol.style.Circle({
-            radius: 7,
-            fill: new ol.style.Fill({
-                color: 'rgba(0, 255, 55, 0.8)' 
-            }),
-            stroke: new ol.style.Stroke({
-                color: '#00ff55',
-                width: 1.5
-            })
-        })
-    })
-})
-
-map.addLayer(selectedStation)
-
-map.on('pointermove', evt => {
-    let viewResolution = map.getView().getResolution();
-    let url = hooverStation.getFeatureInfoUrl(
-        evt.coordinate, // la coordonnée cliquée
-        viewResolution,
-        'EPSG:3857', // projection par défaut dans OpenLayers
-        {'INFO_FORMAT': 'application/json'} // format de retour souhaité
-    );
-    fetch(url)
-    .then(result => result.json())
-    .then(json => {
-        hooverStation.getSource().clear()
-        popup.setVisible(false)
-        // console.log(json)
-        let features = new ol.format.GeoJSON().readFeatures(json)
-        
-        
-
-        if (features && features.length > 0) {
-            let feature = features[0]
-            let name = feature.values_["libelle st"]
-            coord = feature.getGeometry().getCoordinates()[0]
-            console.log(feature)
-            popup.setPosition(coord)
-            el.innerText = name
-            popup.setVisible(true)
-
-            hooverStation.getSource().addFeatures(features)
-        }
-        else {
-            coord = evt.coordinate
-            console.log(coord)
-            popup.setPosition()
-            popup.setVisible(false)
-        }
-    
-    })
-    .then(console.log, console.error);
 });
 
 map.on('moveend', function(evt) {
