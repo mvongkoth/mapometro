@@ -26,6 +26,12 @@ body {
     list-style: none;
 }
 
+#bandeau li a {
+    text-decoration: none;
+    border: 1px solid white;
+    border-radius: 3px;
+}
+
 #main {
     display: grid;
     height: auto;

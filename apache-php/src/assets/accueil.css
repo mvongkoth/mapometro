@@ -1,9 +1,9 @@
+/* Commun aux pages*/
 body {
     background-color: #4bc0ad;
     height: 100vh;
     margin: 0;
 }
-
 body::before {
     content: "";
     position: fixed;
@@ -24,7 +24,7 @@ body::before {
         padding: 0 2em;
         background-color:#004fa3;
         color: white;
-        padding: 0px;
+
         text-align: center;}
 #bandeau p1 {
     margin : 15px;
@@ -56,6 +56,22 @@ body::before {
     border: 1px solid white;
     border-radius: 3px;
 }
+
+#pied-page {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: #004fa3;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+}
+
+/* Spécifique à la page "accueil"*/
 
 /* Générée par IA pour que le logo fait-main s'affiche correctement */
 .ascii-art {
@@ -97,16 +113,26 @@ body::before {
     transform: scale(0.9);
 }
 
-#pied-page {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    z-index: 1000;
-    background-color: #004fa3;
-    color: white;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+/* Spécifique à la page "Règles"*/
+
+#texte {
     font-family: Arial, sans-serif;
+    margin : 30px;
+    padding: 0 2em;
+    color:#004fa3;
+    text-align: center;
+    font-size: 20px;
+}
+#texte h1, h2 {
+    text-decoration: underline;
+}
+
+/* Spécifique à la page "Hall of Fame"*/
+h1 {
+    font-family: Arial, sans-serif;
+    margin : 30px;
+    padding: 0 2em;
+    color:#004fa3;
+    text-align: center;
+    text-decoration: underline;
 }

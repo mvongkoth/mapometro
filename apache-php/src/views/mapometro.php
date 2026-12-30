@@ -23,8 +23,8 @@
                 |_|
         </div>
         <ul>
-            <li><a href="/">Home</a></li>
-            <li>Rules</li>
+            <li><a href="/">Accueil</a></li>
+            <li><a href="regles">Règles</li>
             <li>Setting</li> <!-- affiche une popup avec un bouton pour activer le mode triche -->
         </ul>
     </div>
