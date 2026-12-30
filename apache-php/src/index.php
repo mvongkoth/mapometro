@@ -12,13 +12,21 @@ Flight::route('/mapometro', function() {
     Flight::render('mapometro');
 });
 
+Flight::route('/regles', function() {
+    Flight::render('regles');
+});
+
+Flight::route('/fame', function() {
+    Flight::render('fame');
+});
+
+
+// Connexion BDD
 $host = 'db';
 $port = 5432;
 $dbname = 'mapometro';
 $user = 'postgres';
 $pass = 'postgres';
-
-// Connexion BDD
 $link = pg_connect("host=$host port=$port dbname=$dbname user=$user password=$pass");
 
 // Connexion à la table des objets avec leur coordonnées

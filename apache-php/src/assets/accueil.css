@@ -47,7 +47,15 @@ body::before {
 #bandeau li {
     margin: 1em;
     padding: 0;
-    list-style: none;}
+    list-style: none;
+    font-family: Arial, sans-serif;
+}
+#bandeau a {
+    color: white;
+    text-decoration: none;
+    border: 1px solid white;
+    border-radius: 3px;
+}
 
 /* Générée par IA pour que le logo fait-main s'affiche correctement */
 .ascii-art {
@@ -63,4 +71,42 @@ body::before {
     font-weight: 900;
     overflow-x: auto;
     color: #004fa3;
+}
+
+.bouton {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.button {
+    display: inline-block;
+    align-items: center;
+    font-size: 22px;
+    padding: 15px 30px;
+    background-color: #004fa3;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-family: Arial, sans-serif;
+    transition: transform 0.2s ease;
+}
+.button:hover {
+    transform: scale(1.1);
+}
+.bouton .button:active {
+    transform: scale(0.9);
+}
+
+#pied-page {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: #004fa3;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
 }
