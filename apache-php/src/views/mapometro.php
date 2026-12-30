@@ -8,7 +8,6 @@
         <link rel="icon" type="image/png" href="./assets/RATP.svg.webp"> <!-- réutilisation dans un cadre scolaire, non lucratif et privé -->
     <link rel="stylesheet" href="assets/librairie/ol.css">
     <script src="assets/librairie/ol.js"></script>
-    <script src="assets/librairie/vuex.js"></script>
 </head>
 <body>
     <div id="bandeau">
@@ -34,17 +33,13 @@
             <div id="inventaire">
                 <h2>Inventaire</h2>
             </div>
-            <div id="enigme">
-                <h2>Enigme</h2>
-                <p>{{enigme}}</p>
-            </div>
+
         </div>
     </div>
     <div id="popup">
         
     </div>
     <script src="./assets/mapometro.js"></script>
-
 </body>
 </html>
 
