@@ -177,3 +177,25 @@ map.on('pointermove', evt => {
     })
     .then(console.log, console.error);
 });
+
+map.on('moveend', function(evt) {
+    const currentZoom = map.getView().getZoom();
+    console.log('Zoom level changed to:', currentZoom);
+    if (currentZoom<=11.5){
+        map.getView().setZoom(11.5);
+        map.getView().setCenter(ol.proj.fromLonLat([2.35, 48.85]))
+        }
+    const centerCoordinates = map.getView().getCenter();
+    console.log('Center coordinates:', centerCoordinates);
+});
+
+map.on('movestart', function(evt) {
+    const currentZoom = map.getView().getZoom();
+    console.log('Zoom level changed to:', currentZoom);
+    if (currentZoom<=11.5){
+        map.getView().setZoom(11.5);
+        map.getView().setCenter(ol.proj.fromLonLat([2.35, 48.85]))
+        }
+    const centerCoordinates = map.getView().getCenter();
+    console.log('Center coordinates:', centerCoordinates);
+});
