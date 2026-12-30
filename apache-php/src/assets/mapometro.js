@@ -123,6 +123,7 @@ map.on('click', (evt) => {
 
 });
 
+// Gestion du zoom minimal de la carte
 map.on('moveend', function(evt) {
     const currentZoom = map.getView().getZoom();
     console.log('Zoom level changed to:', currentZoom);
@@ -144,3 +145,163 @@ map.on('movestart', function(evt) {
     const centerCoordinates = map.getView().getCenter();
     console.log('Center coordinates:', centerCoordinates);
 });
+
+
+// let store = Vuex.createStore({
+//   state() {
+//     return {
+//       enigme: '',
+//     };
+//   },
+//   mutations: {
+//     updateEnigme: state => state.enigme,
+//     decrement: state => state.count--,
+//   },
+//   methods : {
+
+//   },
+// });
+
+// let app = Vue.createApp({
+//     data () {
+//         return {
+//             objets : {}, // Dico des objets à découvrir
+//             inventaire : [],
+//             enigme : '',
+//         };
+//     },
+//     computed : {
+//         createObjectsFromDB () {
+
+//         }
+//     },
+//     methods : {
+//         play () {
+//             let url = "/objets";
+//             fetch(url)
+//             .then(reponseHttp => reponseHttp.json())
+//             .then(result => {
+//                 result.forEach(element => {
+                    
+//                     if (element.condition > 10000) { // objet code 
+
+//                     }
+//                 });
+//             })
+//         }
+//     }
+
+// })
+
+// app.component('coffre', {
+//     template : '<div @clicked="selected()" class="chiffre"> </div>',
+//     data () {
+//         return {
+//             id : 0,
+//             condition: [],
+//             nom : "1", // Dico des objets à découvrir
+//             indice: "",
+//             picture: "img",
+//             latitude: 48,
+//             longitude: 2,
+//             min_zoom: 11.5,
+//             valide : false, // Si la loupe est trouvé
+//         };
+//     },
+//     methods : {
+//         selected () {
+//         },
+//         showOnMap () {
+//             // Couche d'affichage des objets
+//             let el = document.getElementById(this.id)
+//             let objet = new ol.Overlay({
+//                 element: el,
+//                 positioning: 'center',
+//                 offset: [-50, -50],
+//             });
+//             map.addOverlay(objet);
+//             if 
+//             objet.setPosition(ol.proj.fromLonLat([this.longitude, this.latitude]))
+//         },
+//     },
+
+// })
+
+// app.component('chiffre', {
+//     template : '<div @clicked="selected()" class="chiffre"> </div>',
+//     data () {
+//         return {
+//             id : 0,
+//             condition: [],
+//             nom : "1", // Dico des objets à découvrir
+//             indice: "",
+//             picture: "img",
+//             latitude: 48,
+//             longitude: 2,
+//             min_zoom: 11.5,
+//             valide : false, // Si la loupe est trouvé
+//         };
+//     },
+//     methods : {
+//         selected () {
+//         },
+//         showOnMap () {
+//             // Couche d'affichage des objets
+//             let el = document.getElementById(this.id)
+//             let objet = new ol.Overlay({
+//                 element: el,
+//                 positioning: 'center',
+//                 offset: [-50, -50],
+//             });
+//             map.addOverlay(objet);
+//             if 
+//             objet.setPosition(ol.proj.fromLonLat([this.longitude, this.latitude]))
+//         },
+//     },
+
+// })
+
+// app.component('code', {
+//     template : '<div @clicked="selected()"  id="0"><form @submit.prevent="submit"><input type="text" v-model="code"><button>OK</button></form></div>',
+//     data () {
+//         return {
+//             id : 0,
+//             condition: [],
+//             nom : "1", // Dico des objets à découvrir
+//             indice: "",
+//             picture: "img",
+//             latitude: 48,
+//             longitude: 2,
+//             min_zoom: 11.5,
+//             valide: false, // Un booléen qui indique si on a renseigné le bon code
+//             code: '',
+//         };
+//     },
+//     computed : {
+//     },
+//     methods : {
+//         selected () {
+//         },
+//         submit() {
+//             if (this.code == this.condition[0]) {
+//                 this.valide = true;
+//             }
+//             else {
+//                 this.code = '';
+//             };
+//         },
+//         showOnMap () {
+//             // Couche d'affichage des objets
+//             let el = document.getElementById(this.id)
+//             let objet = new ol.Overlay({
+//                 element: el,
+//                 positioning: 'center',
+//                 offset: [-50, -50],
+//             });
+//             map.addOverlay(objet);
+//             objet.setPosition(ol.proj.fromLonLat([this.longitude, this.latitude]))
+//         },
+//     },
+
+// })
+// app.mount("#sidebar")
