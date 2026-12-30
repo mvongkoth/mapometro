@@ -39,10 +39,6 @@
   </connectionParameters>
   <__default>false</__default>
   <dateCreated>2026-12-10 09:37:01.642 UTC</dateCreated>
-<<<<<<< HEAD
-  <dateModified>2026-12-29 20:37:56.492 UTC</dateModified>
-=======
   <dateModified>2026-12-29 13:31:58.211 UTC</dateModified>
->>>>>>> 5c8388e9554869207990fd00627bdf88ccedce9c
   <disableOnConnFailure>false</disableOnConnFailure>
 </dataStore>
