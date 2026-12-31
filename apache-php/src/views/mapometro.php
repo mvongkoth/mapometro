@@ -37,7 +37,12 @@
             </div>
             <div id="inventaire">
                 <h2>Inventaire</h2>
-                
+                <ul>
+                    <li v-for="(obj, index) in inventaire">
+                        <img :src="obj.picture" :alt="obj.nom">
+                        <p>{{obj.nom}}</p>
+                    </li>
+                </ul>
             </div>
         </div>
     </div>

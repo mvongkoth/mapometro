@@ -68,6 +68,15 @@ Flight::route('/objet_nom', function () use($link) {
     Flight::json($results);
 });
 
+Flight::route('/inventaire', function () use($link){
+   $sql = 'SELECT *
+        FROM objets
+        WHERE inventaire';
+    $query = pg_query($link, $sql);
+    $results = pg_fetch_all($query);
+    Flight::json($results);
+});
+
 Flight::start();
 
 ?>

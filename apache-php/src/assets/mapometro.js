@@ -210,10 +210,24 @@ fetch(url)
 let app = Vue.createApp({
     data () {
         return {
-
+            inventaire : {},
+            enigme : '',
         }
     },
     computed : {
+        getInventaire () {
+            let data = {}
+            fetch("/inventaire")
+            .then(result => result.json())
+            .then(json => {
+                this.inventaire=json
+                this.inventaire.forEach(obj => {
+                    obj.picture = "./assets/"+obj.picture+".png" 
+            })
+            })
 
+        }
     }
 })
+
+app.mount('#sidebar')
