@@ -40,9 +40,31 @@ Flight::route('/objets', function () use($link) {
     $sql = 'SELECT o.*, s.latitude, s.longitude, s."libelle st"
             FROM objets AS o
             JOIN station_metro AS s
-            ON o.id_station = s.ogc_fid;';
+            ON o.id_station = s.ogc_fid
+            ORDER BY o.id DESC';
     $query = pg_query($link, $sql);
     $results = pg_fetch_all($query);
+    Flight::json($results);
+});
+
+// Requete vers un objet avec un argument.
+Flight::route('/objet_nom', function () use($link) {
+
+    if (isset($_POST['nom']) && strlen($_POST['nom'])>0) {
+        $value = "'".strval($_POST['nom'])."'";
+
+        $sql = 'SELECT o.*, s.latitude, s.longitude, s."libelle st"
+                FROM objets AS o
+                JOIN station_metro AS s
+                ON o.id_station = s.ogc_fid
+                WHERE o.nom = '.$value.
+                ' ORDER BY o.id DESC';
+        $query = pg_query($link, $sql);
+        $results = pg_fetch_all($query);
+    }
+    else {
+        $results = [];
+    };
     Flight::json($results);
 });
 

@@ -32,10 +32,13 @@
     <div id="main">
         <div id="map"></div>
         <div id="sidebar">
+            <div id="enigmes">
+                <h2>Indice</h2>
+            </div>
             <div id="inventaire">
                 <h2>Inventaire</h2>
+                
             </div>
-
         </div>
     </div>
     <div id="popup">

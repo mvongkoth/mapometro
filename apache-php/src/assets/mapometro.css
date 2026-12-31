@@ -72,4 +72,8 @@ body {
     line-height: 1.1; /* Adjust this to control vertical spacing between lines */
 }
 
-
+#sidebar {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    grid-template-columns: auto;
+}

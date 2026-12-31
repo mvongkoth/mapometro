@@ -27,13 +27,26 @@ let stationmetro = new ol.layer.Tile({
     source: stationSource,
 });
 
+// Coordonnées de départ
+// let start_coordinates = []
 
-
+// let donnees = new FormData();
+// donnees.append('nom', 'coffre')
+// fetch("/objet_nom", {
+//     method: 'post',
+//     body: donnees,
+//     })
+//     .then(reponse => reponse.json())
+//     .then(json => {
+//         start_coordinates = ol.proj.fromLonLat([json[0].longitude, json[0].latitude])
+//         console.log(json)
+//         console.log(start_coordinates)
+//     })
 
 let map = new ol.Map({
     target: 'map',
     view: new ol.View({
-        center: [ 260308.79628553262, 6255267.973244598 ],
+        center: [ 261396.08584486166, 6250624.152500078 ], // Coordonnées de Chatelet
         zoom: 20,
     }),
     layers: [
@@ -194,3 +207,13 @@ fetch(url)
     console.log("ajout des feature terminée !")
     })
 
+let app = Vue.createApp({
+    data () {
+        return {
+
+        }
+    },
+    computed : {
+
+    }
+})

@@ -402,12 +402,12 @@ INSERT INTO public.ligne_metro VALUES (38, 123564.000000000000000, 'subway', NUL
 -- Data for Name: objets; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-INSERT INTO public.objets VALUES (10001, 'coffre', '{10002}', 'Chatelet', 15, NULL, 'coffre_pix', 15, false, true, 'coffre', false);
+INSERT INTO public.objets VALUES (10002, 'coffre', '{10002}', 'Chatelet', 15, NULL, 'coffre_pix', 15, false, true, 'coffre', false);
 INSERT INTO public.objets VALUES (10004, '1', '{10007}', 'Denfert-Rochereau', 102, NULL, '1_pix', 11.5, false, false, 'simple', false);
 INSERT INTO public.objets VALUES (10005, '9', '{10007}', 'Saint-Jacques', 146, NULL, '9_pix', 11.5, false, false, 'simple', false);
 INSERT INTO public.objets VALUES (10006, '1', '{10007}', 'Glacière', 147, NULL, '1_pix', 11.5, false, false, 'simple', false);
 INSERT INTO public.objets VALUES (10007, '4', '{10007}', 'Corvisard', 148, NULL, '4_pix', 15, false, false, 'simple', false);
-INSERT INTO public.objets VALUES (10002, 'objet_code', '{1914}', 'Chatelet', 15, 'Il faudra creuser profond dans Paris.', 'objet_code_pix', 15, false, true, 'code', false);
+INSERT INTO public.objets VALUES (10001, 'objet_code', '{1914}', 'Chatelet', 15, 'Il faudra creuser profond dans Paris.', 'objet_code_pix', 15, false, true, 'code', false);
 INSERT INTO public.objets VALUES (10003, 'loupe', NULL, 'Abbesses', 327, 'Les sentinelles de la ligne 6, jusqu''à Charles de Gaulle.', 'loupe_pix', 15, false, true, 'recuperable', false);
 INSERT INTO public.objets VALUES (10008, 'lilas', '{10001}', 'Chatelet', 15, 'Des fleurs pour le 7ème art.', 'lilas_pix', 15, false, false, 'recuperable', false);
 INSERT INTO public.objets VALUES (10010, 'boite_aux_lettres', '{10009}', 'Saint-Mandé', 23, NULL, 'boite_lettre_pix', 15, false, false, 'final', false);
