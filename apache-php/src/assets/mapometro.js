@@ -1,4 +1,18 @@
+// CHRONOMETRE
+const debut = Date.now();
+function actualiserChronometre() {
+    let tempsEcoule = Math.floor((Date.now() - debut) / 1000);
 
+    let minutes = Math.floor(tempsEcoule / 60);
+    let secondes = tempsEcoule % 60;
+
+    document.getElementById('chronometre').textContent =
+        String(minutes).padStart(2, '0') + ':' +
+        String(secondes).padStart(2, '0');
+}
+//appelle la fonction chrono toutes les secondes 
+actualiserChronometre();
+setInterval(actualiserChronometre, 1000);
 
 
 let ligneSource = new ol.source.TileWMS({

@@ -23,6 +23,7 @@
                 | |
                 |_|
         </div>
+        <div id="chronometre">00:00</div>
         <ul>
             <li><a href="/">Accueil</a></li>
             <li><a href="regles">Règles</a></li>
