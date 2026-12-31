@@ -14,6 +14,9 @@ function actualiserChronometre() {
 actualiserChronometre();
 setInterval(actualiserChronometre, 1000);
 
+//calcul final du temps trois chiffres après la virgule : --> à relier à un signal de fin du jeu
+//const tempsFinal = ((Date.now() - debut) / 1000).toFixed(3);
+
 
 let ligneSource = new ol.source.TileWMS({
         url: 'http://localhost:8080/geoserver/wms',
