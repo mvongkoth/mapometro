@@ -120,7 +120,7 @@ COMMENT ON EXTENSION postgis_topology IS 'PostGIS topology spatial types and fun
 -- Name: event_trigger_function_for_metadata(); Type: FUNCTION; Schema: ogr_system_tables; Owner: postgres
 --
 
-CREATE FUNCTION IF NOT EXISTS ogr_system_tables.event_trigger_function_for_metadata() RETURNS event_trigger
+CREATE FUNCTION ogr_system_tables.event_trigger_function_for_metadata() RETURNS event_trigger
     LANGUAGE plpgsql
     AS $$
 DECLARE
@@ -964,7 +964,7 @@ CREATE INDEX IF NOT EXISTS station_metro_wkb_geometry_geom_idx ON public.station
 -- Name: ogr_system_tables_event_trigger_for_metadata; Type: EVENT TRIGGER; Schema: -; Owner: postgres
 --
 
-CREATE EVENT IF NOT EXISTS  TRIGGER ogr_system_tables_event_trigger_for_metadata ON sql_drop
+CREATE EVENT TRIGGER ogr_system_tables_event_trigger_for_metadata ON sql_drop
    EXECUTE FUNCTION ogr_system_tables.event_trigger_function_for_metadata();
 
 
@@ -973,4 +973,5 @@ ALTER EVENT TRIGGER ogr_system_tables_event_trigger_for_metadata OWNER TO postgr
 --
 -- PostgreSQL database dump complete
 --
+
 

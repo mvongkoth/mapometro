@@ -183,10 +183,10 @@ fetch(url)
             })
         }));
         console.log(obj.carte)
-        objectSource.addFeature(feature)
-        // if (obj.carte=='t') {
-        //     objectSource.addFeature(feature)
-        // }
+        // objectSource.addFeature(feature)
+        if (obj.carte=='t') {
+            objectSource.addFeature(feature)
+        }
         
     });
 
