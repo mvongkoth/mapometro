@@ -30,7 +30,7 @@ ALTER SCHEMA ogr_system_tables OWNER TO postgres;
 -- Name: tiger; Type: SCHEMA; Schema: -; Owner: postgres
 --
 
-CREATE SCHEMA IF NOT EXISTS  tiger;
+CREATE SCHEMA IF NOT EXISTS tiger;
 
 
 ALTER SCHEMA tiger OWNER TO postgres;
@@ -150,7 +150,7 @@ SET default_table_access_method = heap;
 -- Name: metadata; Type: TABLE; Schema: ogr_system_tables; Owner: postgres
 --
 
-CREATE TABLE IF NOT EXISTS ogr_system_tables.metadata (
+CREATE TABLE IF NOT EXISTS  ogr_system_tables.metadata (
     id integer NOT NULL,
     schema_name text NOT NULL,
     table_name text NOT NULL,
@@ -164,7 +164,7 @@ ALTER TABLE ogr_system_tables.metadata OWNER TO postgres;
 -- Name: metadata_id_seq; Type: SEQUENCE; Schema: ogr_system_tables; Owner: postgres
 --
 
-CREATE SEQUENCE ogr_system_tables.metadata_id_seq
+CREATE SEQUENCE IF NOT EXISTS ogr_system_tables.metadata_id_seq
     AS integer
     START WITH 1
     INCREMENT BY 1
@@ -186,7 +186,7 @@ ALTER SEQUENCE ogr_system_tables.metadata_id_seq OWNED BY ogr_system_tables.meta
 -- Name: ligne_metro; Type: TABLE; Schema: public; Owner: postgres
 --
 
-CREATE TABLE IF NOT EXISTS public.ligne_metro (
+CREATE TABLE IF NOT EXISTS  public.ligne_metro (
     ogc_fid integer NOT NULL,
     osm_id numeric(23,15),
     route character varying(254),
@@ -222,7 +222,7 @@ ALTER TABLE public.ligne_metro OWNER TO postgres;
 -- Name: ligne_metro_ogc_fid_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
-CREATE SEQUENCE IF NOT EXISTS  public.ligne_metro_ogc_fid_seq
+CREATE SEQUENCE public.ligne_metro_ogc_fid_seq
     AS integer
     START WITH 1
     INCREMENT BY 1
@@ -244,7 +244,7 @@ ALTER SEQUENCE public.ligne_metro_ogc_fid_seq OWNED BY public.ligne_metro.ogc_fi
 -- Name: objets; Type: TABLE; Schema: public; Owner: postgres
 --
 
-CREATE TABLE IF NOT EXISTS public.objets (
+CREATE TABLE public.objets (
     id integer NOT NULL,
     nom character varying,
     condition integer[],
@@ -261,41 +261,6 @@ CREATE TABLE IF NOT EXISTS public.objets (
 
 
 ALTER TABLE public.objets OWNER TO postgres;
-
---
--- Name: points; Type: TABLE; Schema: public; Owner: postgres
---
-
-CREATE TABLE IF NOT EXISTS public.points (
-    id integer NOT NULL,
-    name text,
-    geom public.geometry(Point,4326)
-);
-
-
-ALTER TABLE public.points OWNER TO postgres;
-
---
--- Name: points_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
---
-
-CREATE SEQUENCE IF NOT EXISTS  public.points_id_seq
-    AS integer
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
-
-
-ALTER SEQUENCE public.points_id_seq OWNER TO postgres;
-
---
--- Name: points_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
---
-
-ALTER SEQUENCE public.points_id_seq OWNED BY public.points.id;
-
 
 --
 -- Name: station_metro; Type: TABLE; Schema: public; Owner: postgres
@@ -352,13 +317,6 @@ ALTER TABLE ONLY ogr_system_tables.metadata ALTER COLUMN id SET DEFAULT nextval(
 --
 
 ALTER TABLE ONLY public.ligne_metro ALTER COLUMN ogc_fid SET DEFAULT nextval('public.ligne_metro_ogc_fid_seq'::regclass);
-
-
---
--- Name: points id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.points ALTER COLUMN id SET DEFAULT nextval('public.points_id_seq'::regclass);
 
 
 --
@@ -454,15 +412,6 @@ INSERT INTO public.objets VALUES (10003, 'loupe', NULL, 'Abbesses', 327, 'Les se
 INSERT INTO public.objets VALUES (10008, 'lilas', '{10001}', 'Chatelet', 15, 'Des fleurs pour le 7ème art.', 'lilas_pix', 15, false, false, 'recuperable', false);
 INSERT INTO public.objets VALUES (10010, 'boite_aux_lettres', '{10009}', 'Saint-Mandé', 23, NULL, 'boite_lettre_pix', 15, false, false, 'final', false);
 INSERT INTO public.objets VALUES (10009, 'lettre', '{10008}', 'Porte des Lilas', 317, 'La station de la cartographie.', 'lettre_pix', 15, false, false, 'recuperable', false);
-
-
---
--- Data for Name: points; Type: TABLE DATA; Schema: public; Owner: postgres
---
-
-INSERT INTO public.points VALUES (1, 'Paris', '0101000020E6100000A835CD3B4ED1024076E09C11A56D4840');
-INSERT INTO public.points VALUES (2, 'Lyon', '0101000020E61000009D11A5BDC15713406F1283C0CAE14640');
-INSERT INTO public.points VALUES (3, 'Marseille', '0101000020E6100000423EE8D9AC7A1540CBA145B6F3A54540');
 
 
 --
@@ -952,13 +901,6 @@ SELECT pg_catalog.setval('public.ligne_metro_ogc_fid_seq', 38, true);
 
 
 --
--- Name: points_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
---
-
-SELECT pg_catalog.setval('public.points_id_seq', 3, true);
-
-
---
 -- Name: station_metro_ogc_fid_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
@@ -997,14 +939,6 @@ ALTER TABLE ONLY public.ligne_metro
 
 
 --
--- Name: points points_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.points
-    ADD CONSTRAINT points_pkey PRIMARY KEY (id);
-
-
---
 -- Name: station_metro station_metro_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1023,7 +957,7 @@ CREATE INDEX IF NOT EXISTS  ligne_metro_wkb_geometry_geom_idx ON public.ligne_me
 -- Name: station_metro_wkb_geometry_geom_idx; Type: INDEX; Schema: public; Owner: postgres
 --
 
-CREATE INDEX IF NOT EXISTS  station_metro_wkb_geometry_geom_idx ON public.station_metro USING gist (wkb_geometry);
+CREATE INDEX IF NOT EXISTS station_metro_wkb_geometry_geom_idx ON public.station_metro USING gist (wkb_geometry);
 
 
 --
@@ -1039,4 +973,5 @@ ALTER EVENT TRIGGER ogr_system_tables_event_trigger_for_metadata OWNER TO postgr
 --
 -- PostgreSQL database dump complete
 --
+
 
