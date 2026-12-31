@@ -182,8 +182,12 @@ fetch(url)
                 anchor: [0.5, 0.5] // Centre l'image au point (0.5 = 50% de la taille)
             })
         }));
-
+        console.log(obj.carte)
         objectSource.addFeature(feature)
+        // if (obj.carte=='t') {
+        //     objectSource.addFeature(feature)
+        // }
+        
     });
 
     map.addLayer(objectLayer)

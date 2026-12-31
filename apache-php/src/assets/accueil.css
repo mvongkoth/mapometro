@@ -55,6 +55,8 @@ body::before {
     text-decoration: none;
     border: 1px solid white;
     border-radius: 3px;
+    
+    padding: 5px;
 }
 
 #pied-page {
