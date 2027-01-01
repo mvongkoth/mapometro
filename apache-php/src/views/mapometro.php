@@ -32,6 +32,10 @@
     <div id="main">
         <div id="map"></div>
         <div id="sidebar">
+            <button v-if="!ingame" @click="play">{{textplaybutton}}</button>
+            <div id="Indice">
+                <h2>Indice</h2>
+            </div>
             <div id="inventaire">
                 <h2>Inventaire</h2>
             </div>
