@@ -2,10 +2,8 @@
 const debut = Date.now();
 function actualiserChronometre() {
     let tempsEcoule = Math.floor((Date.now() - debut) / 1000);
-
     let minutes = Math.floor(tempsEcoule / 60);
     let secondes = tempsEcoule % 60;
-
     document.getElementById('chronometre').textContent =
         String(minutes).padStart(2, '0') + ':' +
         String(secondes).padStart(2, '0');
@@ -211,3 +209,15 @@ fetch(url)
     console.log("ajout des feature terminée !")
     })
 
+// code heatmap
+let heatmap = new ol.layer.Tile({
+    source: new ol.source.TileWMS({
+        url: 'http://localhost:8080/geoserver/wms',
+        params: { LAYERS: 'MapoMetro:objet', STYLES: 'heatmap' },
+    }),
+    visible: false,
+});
+map.addLayer(heatmap);
+document.getElementById('btn-settings').onclick = () => {
+    heatmap.setVisible(!heatmap.getVisible());
+};
