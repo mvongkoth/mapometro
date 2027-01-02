@@ -42,6 +42,9 @@
     <div id="popup">
         
     </div>
+    <footer id="enigme">
+        <p>Enigme</p>
+    </footer>
     <script src="./assets/mapometro.js"></script>
 </body>
 </html>

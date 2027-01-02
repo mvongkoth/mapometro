@@ -89,6 +89,16 @@ body {
 
 #sidebar {
     border-left: solid 1px silver;
+    background-color:#4bc0ad
+}
+
+#inventaire h2 {
+    font-family: Arial, sans-serif;
+    margin : 20px;
+    padding: 0 2em;
+    color:#004fa3;
+    text-align: center;
+    text-decoration: underline;
 }
 
 #popup {
@@ -103,4 +113,18 @@ body {
 
 #popup h1{
     font-size: 8pt;
+}
+
+#enigme{
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: #004fa3;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
 }
