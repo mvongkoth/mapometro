@@ -12,9 +12,6 @@ function actualiserChronometre() {
 actualiserChronometre();
 setInterval(actualiserChronometre, 1000);
 
-//calcul final du temps trois chiffres après la virgule : --> à relier à un signal de fin du jeu
-//const tempsFinal = ((Date.now() - debut) / 1000).toFixed(3);
-
 
 let ligneSource = new ol.source.TileWMS({
         url: 'http://localhost:8080/geoserver/wms',
@@ -232,4 +229,35 @@ const heatmap = new ol.layer.Tile({
 map.addLayer(heatmap);
 document.getElementById('btn-settings').onclick = () => {
     heatmap.setVisible(!heatmap.getVisible());
+};
+
+
+// FIN DU JEU
+let OBJET_FINAL = 'boite_lettre_pix';
+let tempsFinal = null;
+
+map.on('click', (evt) => {
+    if (tempsFinal !== null) return;
+    let objet = map.forEachFeatureAtPixel(evt.pixel, f => f,
+        { layerFilter: couche => couche === objectLayer });
+    if (objet && objet.get('picture') === OBJET_FINAL) {
+        tempsFinal = ((Date.now() - debut) / 1000).toFixed(3);
+        clearInterval(minuterie); // arrête le chronomètre
+        document.getElementById('temps').textContent = tempsFinal;
+        document.getElementById('fin').showModal();
+    }
+});
+
+document.getElementById('form-score').onsubmit = (e) => {
+    e.preventDefault();
+    let joueur = document.getElementById('joueur').value;
+    fetch('/score', {
+        method: 'POST',
+        body: new URLSearchParams({ joueur: joueur, temps: tempsFinal }),
+    })
+    .then(reponse => {
+        if (!reponse.ok) throw new Error('Enregistrement impossible');
+        document.getElementById('fin').close();
+    })
+    .catch(erreur => alert(erreur.message));
 };

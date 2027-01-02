@@ -46,6 +46,12 @@ Flight::route('/objets', function () use($link) {
     Flight::json($results);
 });
 
+Flight::route('POST /score', function () {
+    $joueur = trim(Flight::request()->data->joueur);
+    $temps = (float) Flight::request()->data->temps;
+    $ok = pg_query_params($link, 'INSERT INTO public.hall_of_fame (nom_joueur, temps) VALUES ($1, $2)', [$joueur, $temps]);
+});
+
 Flight::start();
 
 ?>

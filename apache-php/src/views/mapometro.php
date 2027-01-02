@@ -45,6 +45,14 @@
     <footer id="enigme">
         <p>Enigme</p>
     </footer>
+    <dialog id="popup-fin">
+        <form id="form-score">
+            <p>Félicitations ! Votre temps : <span id="temps"></span> s</p>
+            <input id="joueur" placeholder="Ton nom" maxlength="50" required>
+            <button>Enregistrer</button>
+        </form>
+    </dialog>
+
     <script src="./assets/mapometro.js"></script>
 </body>
 </html>
