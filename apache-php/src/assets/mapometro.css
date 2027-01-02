@@ -8,28 +8,57 @@ body {
 
 
 #bandeau {
-    display: flex;
-    justify-content: space-between;
-    padding: 0 2em;
-    border-bottom: solid 1px silver;
+        margin: 0;
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: space-between;
+        padding: 0 2em;
+        background-color:#004fa3;
+        color: white;
 }
-
+/* Générée par IA pour que le logo fait-main s'affiche correctement */
+.ascii-art {
+    /* Forces all characters to be the same width */
+    font-family: monospace; 
+    /* Ensures that line breaks (\n) and spaces are respected exactly as typed */
+    white-space: pre; 
+    /* Optional: Makes it look cleaner by setting a fixed size/padding */
+    font-size: 8px;
+    line-height: 1.1; /* Adjust this to control vertical spacing between lines */
+    text-align: left;
+    color: #4bc0ad;
+}
+#btn-settings {
+    display: inline-block;
+    align-items: center;
+    background-color: #004fa3;
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    text-decoration: none;
+    border: 1px solid white;
+    border-radius: 3px;
+    padding: 5px;
+    transition: transform 0.2s ease;
+}
 #bandeau ul {
+    margin : 15px;
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
-
 #bandeau li {
     margin: 1em;
     padding: 0;
     list-style: none;
+    font-family: Arial, sans-serif;
 }
-
-#bandeau li a {
+#bandeau a {
+    color: white;
     text-decoration: none;
     border: 1px solid white;
     border-radius: 3px;
+    padding: 5px;
 }
 
 #chronometre {
@@ -75,16 +104,3 @@ body {
 #popup h1{
     font-size: 8pt;
 }
-
-/* Générée par IA pour que le logo fait-main s'affiche correctement */
-.ascii-art {
-    /* Forces all characters to be the same width */
-    font-family: monospace; 
-    /* Ensures that line breaks (\n) and spaces are respected exactly as typed */
-    white-space: pre; 
-    /* Optional: Makes it look cleaner by setting a fixed size/padding */
-    font-size: 8px;
-    line-height: 1.1; /* Adjust this to control vertical spacing between lines */
-}
-
-

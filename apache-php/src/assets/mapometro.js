@@ -209,14 +209,26 @@ fetch(url)
     console.log("ajout des feature terminée !")
     })
 
-// code heatmap
-let heatmap = new ol.layer.Tile({
+
+//La couche heatmap, construite avec les objets déjà récupérés (solution simple)
+const heatmap = new ol.layer.Heatmap({
+    source: objectSource,
+    radius: 30, // taille des halos, en pixels
+    blur: 30,   // flou des bords, en pixels
+    visible: false,
+});
+
+/*
+// Solution complexe
+const heatmap = new ol.layer.Tile({
     source: new ol.source.TileWMS({
         url: 'http://localhost:8080/geoserver/wms',
         params: { LAYERS: 'MapoMetro:objet', STYLES: 'heatmap' },
     }),
     visible: false,
 });
+*/
+
 map.addLayer(heatmap);
 document.getElementById('btn-settings').onclick = () => {
     heatmap.setVisible(!heatmap.getVisible());

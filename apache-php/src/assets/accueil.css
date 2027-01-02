@@ -24,8 +24,8 @@ body::before {
         padding: 0 2em;
         background-color:#004fa3;
         color: white;
-
-        text-align: center;}
+        text-align: center;
+}
 #bandeau p1 {
     margin : 15px;
     display: flex;

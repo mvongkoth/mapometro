@@ -27,7 +27,7 @@
         <ul>
             <li><a href="/">Accueil</a></li>
             <li><a href="regles">Règles</a></li>
-            <li>Setting</li> <!-- affiche une popup avec un bouton pour activer le mode triche -->
+            <li><button id="btn-settings">Indices</button></li>
         </ul>
     </div>
     <div id="main">
